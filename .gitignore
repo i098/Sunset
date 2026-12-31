@@ -1,0 +1,5 @@
+.build/
+.sentrux/
+*.app/
+*.dmg
+.DS_Store
