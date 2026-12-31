@@ -80,7 +80,8 @@ final class Lighting: ObservableObject {
     private var lastKey = -Double.infinity
     private var clickMonitor: Any?
     private var lastClick = -Double.infinity
-    private var activeSince = -Double.infinity
+    private var lastActivity = -Double.infinity
+    private var pressedButtons = 0
 
     init() {
         settings = Settings.load(UserDefaults.standard.data(forKey: "lighting"))
@@ -117,8 +118,12 @@ final class Lighting: ObservableObject {
         let start = Int32(s.scheduled ? s.start : 0)
         let end = Int32(s.scheduled ? s.end : 0)
         let outside = s.scheduled && sunset_target(minute, start, end, quiet, s.delay, 1, 1) == 0
-        if outside { activeSince = -.infinity }
-        let idleTime = min(quiet, now - activeSince)
+        if outside {
+            lastActivity = -.infinity
+        } else {
+            lastActivity = max(lastActivity, now - quiet)
+        }
+        let idleTime = now - lastActivity
         let isActive = !outside && idleTime < s.delay
         let next = sunset_target(minute, start, end, idleTime, s.delay, s.typing / 100, s.idle / 100)
         if transition == nil && target == current && now >= audit {
@@ -138,7 +143,7 @@ final class Lighting: ObservableObject {
             lastFrame = now
         }
         if let curve = transition {
-            if isActive && curve.rising { activeSince = now }
+            if isActive { lastActivity = now }
             advance(curve, at: now)
             guard writeLevel(current, client: client, key: key) else { return }
         }
@@ -202,6 +207,7 @@ final class Lighting: ObservableObject {
 
     private static func keyboardActivity() -> UInt32 {
         CGEventSource.counterForEventType(.combinedSessionState, eventType: .keyDown)
+            &+ CGEventSource.counterForEventType(.combinedSessionState, eventType: .keyUp)
             &+ CGEventSource.counterForEventType(.combinedSessionState, eventType: .flagsChanged)
     }
 
@@ -220,11 +226,26 @@ final class Lighting: ObservableObject {
             lastKey = now
         }
         if trigger.usesClicks && clickMonitor == nil {
-            clickMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]) { [weak self] _ in
-                self?.lastClick = ProcessInfo.processInfo.systemUptime
+            let events: NSEvent.EventTypeMask = [.leftMouseDown, .rightMouseDown, .otherMouseDown,
+                                                 .leftMouseUp, .rightMouseUp, .otherMouseUp]
+            clickMonitor = NSEvent.addGlobalMonitorForEvents(matching: events) { [weak self] event in
+                guard let self else { return }
+                let button = 1 << event.buttonNumber
+                if [.leftMouseDown, .rightMouseDown, .otherMouseDown].contains(event.type) {
+                    self.pressedButtons |= button
+                } else {
+                    guard self.pressedButtons & button != 0 else { return }
+                    self.pressedButtons &= ~button
+                }
+                self.lastClick = ProcessInfo.processInfo.systemUptime
+                self.update()
             }
         } else if !trigger.usesClicks {
             stopClicks()
+        }
+        if pressedButtons != 0 {
+            pressedButtons &= NSEvent.pressedMouseButtons
+            lastClick = now
         }
         let touch = padReady ? touchIdle() : .infinity
         return (now - lastKey, min(touch, now - lastClick))
@@ -252,6 +273,7 @@ final class Lighting: ObservableObject {
     private func stopClicks() {
         if let clickMonitor { NSEvent.removeMonitor(clickMonitor) }
         clickMonitor = nil
+        pressedButtons = 0
         lastClick = -.infinity
     }
 
@@ -260,7 +282,7 @@ final class Lighting: ObservableObject {
         transition = nil
         stopClicks()
         lastKey = -.infinity
-        activeSince = -.infinity
+        lastActivity = -.infinity
         keyCount = Self.keyboardActivity()
         stopPad()
         padReady = false

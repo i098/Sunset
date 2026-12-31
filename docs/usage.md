@@ -13,7 +13,7 @@ A key press or a modifier change counts as activity. **Trackpad** adds another t
 - **Click:** clicks outside Sunset, including mouse clicks and tap-to-click when enabled in macOS.
 - **Both:** touch or click.
 
-**Dim after** starts once the light reaches the active level. Further activity extends the delay.
+**Dim after** starts once the light reaches the active level. Each key press, release or enabled pointer trigger resets the full delay. Holding a click keeps the light on. Input during dimming reverses the fade from the current brightness.
 
 ## Fades
 
