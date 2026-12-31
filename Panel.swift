@@ -6,8 +6,9 @@ struct Panel: View {
     private static let sunset = 0xE43E20
     @AppStorage("accentRGB") private var rgb = Panel.sunset
     private typealias LocalState<Value> = SwiftUI.State<Value>
-    private enum Page { case curves, schedule, saved }
+    private enum Page { case curves, schedule, saved, manual }
     @LocalState private var page = Page.curves
+    @LocalState private var manualLevel: Double?
 
     private var accent: Color {
         Color(.sRGB, red: Double(rgb >> 16) / 255, green: Double(rgb >> 8 & 255) / 255,
@@ -55,6 +56,7 @@ struct Panel: View {
                 Text("Curves").tag(Page.curves)
                 Text("Schedule").tag(Page.schedule)
                 Text("Saved").tag(Page.saved)
+                Text("Manual").tag(Page.manual)
             }.pickerStyle(.segmented).labelsHidden()
             Group {
                 switch page {
@@ -69,6 +71,7 @@ struct Panel: View {
                     }
                 case .schedule: schedule
                 case .saved: Configurations(light: light, accent: $rgb, defaultAccent: Self.sunset)
+                case .manual: manual
                 }
             }.frame(height: 162).transaction { $0.animation = nil }
             Divider()
@@ -87,6 +90,29 @@ struct Panel: View {
             }
         }
         .padding(18).frame(width: 358).fixedSize(horizontal: false, vertical: true).tint(accent)
+    }
+
+    private var manual: some View {
+        VStack(spacing: 16) {
+            TimelineView(.periodic(from: .now, by: 0.25)) { _ in
+                if let brightness = manualLevel ?? light.keyboardBrightness() {
+                    level("Keyboard brightness", Binding(get: { brightness }, set: { value in
+                        manualLevel = value
+                        light.setKeyboardBrightness(value)
+                    }), editing: { if !$0 { manualLevel = nil } })
+                } else {
+                    Text("Keyboard control unavailable")
+                }
+            }
+            Group {
+                if light.settings.enabled {
+                    Text("Moving the slider pauses automatic lighting.")
+                        .font(.callout).foregroundStyle(.secondary)
+                } else {
+                    Button("Resume automatic lighting") { light.settings.enabled = true }
+                }
+            }.frame(height: 28)
+        }
     }
 
     private var schedule: some View {
@@ -108,7 +134,7 @@ struct Panel: View {
         .onAppear { DispatchQueue.main.async { NSApp.keyWindow?.makeFirstResponder(nil) } }
     }
 
-    private func level(_ title: String, _ value: Binding<Double>) -> some View {
+    private func level(_ title: String, _ value: Binding<Double>, editing: @escaping (Bool) -> Void = { _ in }) -> some View {
         VStack(spacing: 4) {
             HStack {
                 Text(title).fontWeight(.medium)
@@ -122,7 +148,7 @@ struct Panel: View {
             }, set: { position in
                 let step = position.rounded()
                 value.wrappedValue = step < 2 ? step / 2 : step - 1
-            }), in: 0...101) { Text(title) }.labelsHidden()
+            }), in: 0...101, onEditingChanged: editing) { Text(title) }.labelsHidden()
                 .accessibilityValue("\(value.wrappedValue.formatted())%")
         }
     }

@@ -96,7 +96,7 @@ final class Lighting: ObservableObject {
         if previewing { return }
         guard let client else { status = "Keyboard control unavailable"; return }
         if session == nil {
-            guard let key = client.identifiers()?.map(\.uint64Value).first(where: client.isKeyboardBuiltIn) else {
+            guard let key = builtInKeyboard(client) else {
                 status = "No built-in backlight found"
                 poll(every: 5)
                 return
@@ -166,6 +166,33 @@ final class Lighting: ObservableObject {
         } else {
             current = min(source, target) + distance * curve.level(at: travel / distance)
         }
+    }
+
+    private func builtInKeyboard(_ client: SunsetKeyboard) -> UInt64? {
+        session?.key ?? client.identifiers()?.lazy.map(\.uint64Value).first(where: client.isKeyboardBuiltIn)
+    }
+
+    func keyboardBrightness() -> Double? {
+        guard let client, let key = builtInKeyboard(client) else { return nil }
+        let level = client.level(key)
+        return (0...1).contains(level) ? Double(level) * 100 : nil
+    }
+
+    func setKeyboardBrightness(_ percent: Double) {
+        guard let client, let key = builtInKeyboard(client) else {
+            status = "Keyboard control unavailable"
+            return
+        }
+        let level = Float(percent / 100)
+        guard client.write(level, speed: 0, commit: true, key: key) else {
+            status = "Cannot set keyboard brightness"
+            return
+        }
+        if settings.enabled {
+            session?.level = level
+            settings.enabled = false
+        }
+        status = "Manual"
     }
 
     func setPoints(_ points: [CGPoint]?, rising: Bool) {

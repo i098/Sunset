@@ -3,8 +3,7 @@
 English · [العربية](docs/ar.md) · [简体中文](docs/zh-CN.md) · [Français](docs/fr.md) · [Русский](docs/ru.md) · [Español](docs/es.md)
 
 Sunset controls the backlight on your Mac’s built-in keyboard.
-There are no binary releases.
-Build the app from source using Terminal.
+Install the DMG or build the app from source using Terminal.
 Only the guides are translated.
 The app uses English.
 
@@ -13,6 +12,12 @@ The app uses English.
 Open **Apple menu > About This Mac** and check for an Apple silicon chip and macOS 15 or later.
 If needed, update macOS in **System Settings > General > Software Update**.
 Check that **Keyboard Brightness** in Control Center changes the light under the built-in keys.
+
+## Install from the DMG
+
+[Download Sunset-arm64.dmg](https://github.com/i098/Sunset/releases/latest/download/Sunset-arm64.dmg), open it and drag Sunset to Applications. Eject the disk image and open Sunset from Applications. No build tools are needed.
+
+The app is ad hoc signed and not notarized. If macOS blocks it and you trust the download, follow [Apple’s first-launch instructions](https://support.apple.com/en-us/102445). Click the sunset in the menu bar to adjust the light.
 
 ## Install the build tools
 
@@ -73,7 +78,9 @@ The keyboard should brighten as you type and dim after the delay.
 
 Choose **Quit Sunset** in the menu bar panel.
 **Done** only closes the panel.
-In Terminal, return to the cloned `Sunset` folder and run:
+For a DMG installation, repeat the [install steps](#install-from-the-dmg) and replace the existing copy. Your settings are kept.
+
+For a source installation, return to the cloned `Sunset` folder in Terminal and run:
 
 ```sh
 git pull --ff-only
@@ -87,7 +94,7 @@ open ~/Applications/Sunset.app
 ## Uninstall
 
 Turn off **Start at login**, then choose **Quit Sunset**.
-In Finder, press **Shift-Command-G**, enter `~/Applications`, then move `Sunset.app` to the Trash.
+Move `Sunset.app` from Applications to the Trash. For a source installation, use **Shift-Command-G** in Finder to open `~/Applications`.
 The project folder and its local build tools are separate from the installed app.
 
 [README](README.md) · [Using Sunset](docs/usage.md)
