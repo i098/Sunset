@@ -23,7 +23,7 @@ Under **Curves**, left to right is progress and bottom to top is brightness. Cli
 
 ## Schedule
 
-Select **Schedule** and turn on **Daily schedule**. Local time runs from **On** up to, but not including, **Off**. An earlier end time spans midnight. Equal times allow all-day operation. The backlight fades to zero outside those hours.
+Select **Schedule** and turn on **Daily schedule**. The default hours are 6 PM to 7 AM. Local time runs from **On** up to, but not including, **Off**. An earlier end time spans midnight. Equal times allow all-day operation. The backlight fades to zero outside those hours.
 
 ## Saved
 
