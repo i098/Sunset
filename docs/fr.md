@@ -3,7 +3,7 @@
 [English](../setup.md) · [العربية](ar.md) · [简体中文](zh-CN.md) · Français · [Русский](ru.md) · [Español](es.md)
 
 Il vous faut un Mac avec puce Apple, clavier rétroéclairé intégré et macOS 15 ou ultérieur.
-Seul le code source de Sunset est disponible, sans application précompilée.
+[Téléchargez le DMG](https://github.com/i098/Sunset/releases/latest) et faites glisser Sunset dans Applications, ou suivez les étapes de compilation ci-dessous.
 Seuls les guides sont traduits.
 L’interface reste en anglais.
 

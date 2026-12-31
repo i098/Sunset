@@ -2,6 +2,10 @@
 
 Click the sunset in the menu bar. **Done**, Escape or an outside click closes the panel. **Quit Sunset** stops automation and asks macOS to restore the previous keyboard settings.
 
+## Manual brightness
+
+Open **Manual** and drag **Keyboard brightness**. Moving the slider pauses Sunset without changing your active and idle levels. macOS can still adjust the backlight. Select **Resume automatic lighting** to return to your usual settings.
+
 ## Activity
 
 **When active** and **When idle** set the two brightness levels. Use 0% to turn the light off. The 0.5% step can be close to 1% on some keyboards.

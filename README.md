@@ -4,9 +4,13 @@ Sunset is a macOS menu bar app for Apple silicon MacBook users who want the buil
 
 [![macOS CI](https://github.com/i098/Sunset/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/i098/Sunset/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-## Install from source
+## Install
 
-Use macOS 15 or later with [Xcode Command Line Tools](setup.md#install-the-build-tools). There is no binary release.
+[Download Sunset for Apple silicon](https://github.com/i098/Sunset/releases/latest/download/Sunset-arm64.dmg) (macOS 15 or later). Open the DMG and drag Sunset to Applications. The app is ad hoc signed, not notarized. See [first launch](setup.md#install-from-the-dmg).
+
+## Build from source
+
+Install [Xcode Command Line Tools](setup.md#install-the-build-tools), then run:
 
 ```sh
 git clone https://github.com/i098/Sunset.git
@@ -21,6 +25,7 @@ open ~/Applications/Sunset.app
 
 ## Using Sunset
 
+- **[Manual brightness](docs/usage.md#manual-brightness):** Set the keyboard light directly without changing your automatic levels.
 - **[Activity](docs/usage.md#activity):** Wake the backlight with typing, modifier keys, clicks or trackpad contact. Sunset does not record what you type.
 - **[Fades](docs/usage.md#fades):** Adjust acceleration in each direction. Drag points to preview brightness on the keyboard.
 - **[Schedule](docs/usage.md#schedule):** Set the hours when the keyboard can light, or disable the schedule for daytime use.

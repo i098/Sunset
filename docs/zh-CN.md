@@ -3,7 +3,7 @@
 [English](../setup.md) · [العربية](ar.md) · 简体中文 · [Français](fr.md) · [Русский](ru.md) · [Español](es.md)
 
 需要配备 Apple 芯片和内置背光键盘的 Mac，系统版本为 macOS 15 或更高版本。
-Sunset 仅提供源代码，不提供预编译的应用。
+[下载 DMG](https://github.com/i098/Sunset/releases/latest)，将 Sunset 拖入“应用程序”文件夹，或按以下步骤从源代码构建。
 只有指南提供译文，应用界面为英文。
 
 在终端中检查是否已安装 Xcode 命令行工具：
