@@ -1,0 +1,4 @@
+Package {
+    name: "sunset",
+    ffi: Ffi { symbols: ["sunset_target", "sunset_fade", "sunset_travel"] }
+}

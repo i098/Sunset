@@ -1,0 +1,35 @@
+name: Bug report
+labels: [bug]
+description: Report a build failure or unexpected lighting behavior.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Omit personal details, typed text and raw input logs.
+        [Report security or privacy issues privately](https://github.com/i098/Sunset/security/advisories/new).
+  - type: textarea
+    id: environment
+    attributes:
+      label: Mac model, macOS version and Sunset commit
+      description: For build failures, include the failing command and relevant error lines.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps that led to the problem
+      description: Include relevant schedule and delay settings. Do not repeat an effect that causes discomfort.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true

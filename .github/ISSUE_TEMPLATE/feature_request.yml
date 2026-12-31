@@ -1,0 +1,23 @@
+name: Feature request
+labels: [enhancement]
+description: Suggest a change to Sunset.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Omit personal details, typed text and raw input logs.
+        [Report security or privacy issues privately](https://github.com/i098/Sunset/security/advisories/new).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe where the current controls or behavior fall short.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How should Sunset behave?
+      description: Give an example of the result you want.
+    validations:
+      required: true

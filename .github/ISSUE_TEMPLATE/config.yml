@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability privately
+    url: https://github.com/i098/Sunset/security/advisories/new
+    about: Use a private advisory for security or privacy concerns.
+  - name: Setup and usage help
+    url: https://github.com/i098/Sunset/blob/main/SUPPORT.md
+    about: Find build instructions and help with lighting settings.
